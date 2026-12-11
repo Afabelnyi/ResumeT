@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Резюме — Эдуард Беспечный, Frontend-разработчик</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:"Segoe UI Variable Text","Segoe UI",system-ui,Arial,sans-serif;color:#0f172a;font-size:8.4pt;line-height:1.45;-webkit-font-smoothing:antialiased}
+.page{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff}
+
+/* ---------- header band ---------- */
+.band{position:relative;height:55mm;padding:9mm 14mm 0;background:linear-gradient(125deg,#0a1020 0%,#101b30 55%,#0b1322 100%);color:#fff;overflow:hidden}
+.band::before{content:"";position:absolute;top:0;left:0;right:0;height:1.4mm;background:linear-gradient(90deg,#22d3ee,#8b5cf6 60%,#f0abfc)}
+.band .glow1{position:absolute;width:95mm;height:95mm;border-radius:50%;right:-18mm;top:-38mm;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 65%)}
+.band .glow2{position:absolute;width:80mm;height:80mm;border-radius:50%;left:35mm;bottom:-52mm;background:radial-gradient(circle,rgba(139,92,246,.3),transparent 65%)}
+.band-inner{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:10mm}
+.eyebrow{font-size:6.8pt;letter-spacing:.24em;text-transform:uppercase;color:#67e8f9;font-weight:700}
+h1{font-size:27pt;line-height:1.02;letter-spacing:-.025em;margin:3.2mm 0 0;font-weight:800}
+h1 span{color:#a5b4fc}
+.role{margin-top:2.6mm;font-size:8.6pt;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:#e2e8f0}
+.tag{margin-top:2.6mm;font-size:8.2pt;color:#a9b6cc;max-width:104mm}
+.photo{width:27mm;height:27mm;border-radius:50%;overflow:hidden;flex:none;border:.9mm solid rgba(255,255,255,.14);box-shadow:0 0 0 .7mm rgba(34,211,238,.35);margin-top:1mm}
+.photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.05)}
+.contacts{position:absolute;left:14mm;right:14mm;bottom:6mm;display:flex;gap:8mm;font-size:7.6pt;color:#c7d3e5}
+.contacts i{display:inline-block;width:2.2mm;height:2.2mm;margin-right:1.6mm;border-radius:50%;background:linear-gradient(135deg,#22d3ee,#8b5cf6);vertical-align:-.2mm}
+
+/* ---------- layout ---------- */
+.body{display:grid;grid-template-columns:112mm 1fr;gap:8mm;padding:8mm 14mm 0}
+.left,.right{min-width:0}
+.sect{margin-bottom:5.2mm}
+.sect:last-child{margin-bottom:0}
+.sect-h{display:flex;align-items:baseline;gap:2.6mm;border-bottom:.3mm solid #dfe6ef;padding-bottom:1.4mm;margin-bottom:3mm}
+.sect-h .n{font-family:"Cascadia Code",Consolas,monospace;font-size:6.6pt;letter-spacing:.14em;color:#0e7490}
+.sect-h h2{font-size:10.6pt;margin:0;letter-spacing:-.01em;font-weight:700}
+.sect-h .side{margin-left:auto;font-size:6.6pt;color:#94a3b8;letter-spacing:.06em;text-transform:uppercase}
+
+/* about */
+.lead{font-size:10.2pt;line-height:1.42;font-weight:600;color:#0f172a;letter-spacing:-.005em}
+.about p{margin:2.2mm 0 0;font-size:8.2pt;line-height:1.52;color:#3f4c60}
+
+/* projects */
+.proj{display:grid;grid-template-columns:5.5mm 1fr;gap:2.4mm;padding:2.6mm 0;border-top:.25mm solid #edf1f6}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj:last-child{padding-bottom:0}
+.pnum{font-family:Consolas,monospace;font-size:6.6pt;color:#0e7490;padding-top:.5mm}
+.proj h3{font-size:9.2pt;margin:0;letter-spacing:-.008em}
+.proj .meta{font-size:6.4pt;color:#64748b;letter-spacing:.1em;text-transform:uppercase;margin-top:.6mm}
+.proj p{font-size:7.9pt;line-height:1.45;color:#3f4c60;margin:1mm 0 0}
+.proj .stack{font-size:6.6pt;color:#0e7490;margin-top:.9mm;letter-spacing:.02em}
+
+/* experience */
+.job-top{display:flex;align-items:center;gap:2.4mm;margin-bottom:2mm}
+.period{font-family:Consolas,monospace;font-size:6.6pt;letter-spacing:.06em;color:#0e7490;border:.25mm solid #a5f3fc;background:#ecfeff;border-radius:1mm;padding:.8mm 1.8mm}
+.job h3{font-size:9.6pt;margin:0}
+.job .company{font-size:7.6pt;color:#64748b;margin-top:.6mm}
+.bullets{list-style:none;margin:2.2mm 0 0;padding:0;display:grid;gap:1.4mm}
+.bullets li{position:relative;padding-left:3.2mm;font-size:7.9pt;line-height:1.45;color:#3f4c60}
+.bullets li::before{content:"";position:absolute;left:0;top:.55em;width:1.2mm;height:1.2mm;border-radius:50%;background:#0891b2}
+.tags{display:flex;flex-wrap:wrap;gap:1.2mm;margin-top:2.2mm}
+.tags span{font-size:6.4pt;border:.25mm solid #dfe6ef;background:#f8fafc;color:#475569;border-radius:1mm;padding:.7mm 1.6mm}
+
+/* skills */
+.skill-block{margin-bottom:3mm}
+.skill-block:last-child{margin-bottom:0}
+.skill-block h3{font-size:6.8pt;letter-spacing:.14em;text-transform:uppercase;color:#0e7490;margin:0 0 1.6mm;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:1.2mm}
+.chips span{font-size:6.9pt;padding:.9mm 1.7mm;border-radius:1.2mm;border:.25mm solid #dfe6ef;background:#f8fafc;color:#334155}
+.chips span.hi{border-color:#a5f3fc;background:#ecfeff;color:#0e7490}
+
+/* education */
+.edu-row{padding:2.4mm 0;border-top:.25mm solid #edf1f6}
+.edu-row:first-of-type{border-top:0;padding-top:0}
+.edu-row .year{font-family:Consolas,monospace;font-size:6.6pt;color:#0e7490;letter-spacing:.04em}
+.edu-row h3{font-size:8.2pt;margin:.7mm 0 0;line-height:1.35}
+.edu-row p{font-size:7.3pt;color:#4b5a6e;margin:.6mm 0 0;line-height:1.42}
+
+/* extra */
+.extra p{font-size:7.7pt;color:#3f4c60;margin:0 0 1.8mm;line-height:1.45}
+.extra p:last-child{margin-bottom:0}
+.extra b{color:#0f172a;font-weight:600}
+
+/* footer */
+.foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;align-items:center;font-size:6.4pt;color:#94a3b8;border-top:.25mm solid #eef2f7;padding-top:2mm;letter-spacing:.04em}
+.foot .pg{font-family:Consolas,monospace}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="band">
+    <div class="glow1"></div>
+    <div class="glow2"></div>
+    <div class="band-inner">
+      <div>
+        <div class="eyebrow">резюме · 2026</div>
+        <h1>Эдуард <span>Беспечный</span></h1>
+        <div class="role">Frontend-разработчик · junior</div>
+        <p class="tag">JavaScript, CSS и интерфейсы, которые приятно трогать.</p>
+      </div>
+      <div class="photo"><img src="data:image/jpeg;base64,__PHOTO_B64__" alt="Эдуард Беспечный"></div>
+    </div>
+    <div class="contacts">
+      <span><i></i>Таганрог, Ростовская обл.</span>
+      <span><i></i>+7 995 537-37-77</span>
+      <span><i></i>rampage854@gmail.com</span>
+    </div>
+  </header>
+
+  <div class="body">
+
+    <div class="left">
+      <section class="sect">
+        <div class="sect-h"><span class="n">01</span><h2>Обо мне</h2></div>
+        <div class="about">
+          <p class="lead">Frontend-разработчик с инженерным бэкграундом: диплом по информационной безопасности, переподготовка по фронтенду и аналитике данных.</p>
+          <p>Шесть лет военной службы научили доводить дело до конца и сохранять ясную голову под нагрузкой. Сейчас делаю сайты и интерфейсы на HTML, CSS и JavaScript — аккуратно, с вниманием к деталям и без лишних зависимостей. Нейросети расширяют мои возможности: рутину отдаю им, результат разбираю и проверяю сам.</p>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="n">02</span><h2>Проекты</h2></div>
+
+        <article class="proj">
+          <div class="pnum">01</div>
+          <div>
+            <h3>I Club — «Арена хранителей»</h3>
+            <div class="meta">личный проект · браузерная игра · 2026</div>
+            <p>Пошаговая арена на чистом HTML, CSS и JavaScript: шесть персонажей, боевая система с блоками и щитами, адаптивная вёрстка и 28 юнит-тестов на логику.</p>
+            <div class="stack">HTML5 · CSS3 · JavaScript</div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="pnum">02</div>
+          <div>
+            <h3>Клеш Фармер</h3>
+            <div class="meta">личный проект · android · java</div>
+            <p>Приложение берёт рутину в Clash of Clans на себя: распознаёт ресурсы, само высаживает войска, выходит из незнакомых экранов и переходит к новому поиску. AccessibilityService, оверлей, шаблонное распознавание цифр, сборка APK.</p>
+            <div class="stack">Java · Android SDK · Computer Vision</div>
+          </div>
+        </article>
+
+        <article class="proj">
+          <div class="pnum">03</div>
+          <div>
+            <h3>Draador Bot</h3>
+            <div class="meta">личный проект · python · компьютерное зрение</div>
+            <p>Бот для игровых «Осад»: сам находит боссов, выбирает цель по приоритету и проводит бой без участия человека. Машина состояний, восстановление после сбоев, юнит-тесты.</p>
+            <div class="stack">Python · OpenCV · Tesseract OCR · Playwright</div>
+          </div>
+        </article>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="n">03</span><h2>Опыт</h2></div>
+        <div class="job">
+          <div class="job-top">
+            <span class="period">2020 — 2026</span>
+            <h3>Старший лейтенант</h3>
+          </div>
+          <div class="company">Вооружённые силы РФ · служба по контракту</div>
+          <ul class="bullets">
+            <li>Управление личным составом: постановка задач, контроль исполнения, разбор ошибок.</li>
+            <li>Планирование в условиях неопределённости; ответственность за людей, технику и документы.</li>
+            <li>Наставничество и обучение новичков — привычка доводить до результата.</li>
+          </ul>
+          <div class="tags"><span>ветеран СВО</span><span>управление людьми</span></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="right">
+      <section class="sect">
+        <div class="sect-h"><span class="n">04</span><h2>Навыки</h2></div>
+        <div class="skill-block">
+          <h3>Frontend</h3>
+          <div class="chips"><span class="hi">HTML5</span><span class="hi">CSS3 / Sass</span><span class="hi">CSS/JS-анимации</span><span>JavaScript ES6+</span><span>адаптив</span><span>React · изучаю</span></div>
+        </div>
+        <div class="skill-block">
+          <h3>Данные и Python</h3>
+          <div class="chips"><span class="hi">Python</span><span class="hi">анализ данных</span><span>Pandas</span><span>SQL</span></div>
+        </div>
+        <div class="skill-block">
+          <h3>Инструменты</h3>
+          <div class="chips"><span class="hi">Git</span><span>Playwright</span><span>OpenCV</span><span>Tesseract</span><span>Java / Android SDK</span></div>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="n">05</span><h2>Образование</h2></div>
+        <div class="edu-row">
+          <div class="year">2014 — 2020</div>
+          <h3>ИТА ЮФУ, Таганрог</h3>
+          <p>«Информационная безопасность телекоммуникационных систем», высшее.</p>
+        </div>
+        <div class="edu-row">
+          <div class="year">2021 — 2022</div>
+          <h3>Высшая школа информационных технологий и безопасности</h3>
+          <p>«Специалист по фронтенд-разработке», 256 часов.</p>
+        </div>
+        <div class="edu-row">
+          <div class="year">сент. — дек. 2022</div>
+          <h3>ИТМО · повышение квалификации</h3>
+          <p>«Аналитик данных», 252 часа. Удостоверение № 782418481697.</p>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="n">06</span><h2>Дополнительно</h2></div>
+        <div class="extra">
+          <p><b>Английский</b> — Pre-Intermediate (B1), продолжаю учить, в планах IELTS.</p>
+          <p><b>Финансовая грамотность</b> — всероссийский онлайн-зачёт, продвинутый уровень, 2023.</p>
+        </div>
+      </section>
+
+      <section class="sect">
+        <div class="sect-h"><span class="n">07</span><h2>Почему Т-Банк</h2></div>
+        <div class="extra">
+          <p><b>Клиент с 2015 года.</b> Ценю персональный подход, поддержку, менеджеров и сервисы, которые упрощают финансы. Ищу стажировку с ментором: важнее опыт и вектор роста, чем вознаграждение. Присматриваюсь к фронтенду, кибербезопасности, аналитике данных и ML.</p>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span>Эдуард Беспечный · резюме, декабрь 2026</span>
+    <span class="pg">rampage854@gmail.com</span>
+  </div>
+</div>
+</body>
+</html>
