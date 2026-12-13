@@ -79,7 +79,7 @@ def top_border(p, color="DFE6EF", size=6, space=3):
 
 
 def heading(doc, text, num):
-    p = para(doc, before=6, after=3.5, keep=True)
+    p = para(doc, before=5.5, after=3.2, keep=True)
     r = p.add_run(f"{num}  ")
     set_font(r, 8.5, True, ACCENT, spacing=1.2)
     r = p.add_run(text.upper())
@@ -88,14 +88,14 @@ def heading(doc, text, num):
     return p
 
 
-def body(doc, text, size=9, color=BODY, before=0, after=2, bold=False):
+def body(doc, text, size=9, color=BODY, before=0, after=1.6, bold=False):
     p = para(doc, before=before, after=after)
     r = p.add_run(text)
     set_font(r, size, bold, color)
     return p
 
 
-def rich(doc, parts, size=9, before=0, after=2):
+def rich(doc, parts, size=9, before=0, after=1.6):
     """parts: [(text, bold, color), ...]"""
     p = para(doc, before=before, after=after)
     for text, bold, color in parts:
@@ -137,7 +137,7 @@ r = p.add_run("FRONTEND-РАЗРАБОТЧИК · JUNIOR")
 set_font(r, 9, True, ACCENT, spacing=1.6)
 
 p = para(doc, after=6)
-r = p.add_run("Таганрог, Ростовская обл.   ·   +7 995 537-37-77   ·   rampage854@gmail.com")
+r = p.add_run("Москва   ·   +7 995 537-37-77   ·   rampage854@gmail.com   ·   @artistsw")
 set_font(r, 8.5, False, MUTED)
 bottom_border(p, color="22D3EE", size=10, space=6)
 
@@ -146,8 +146,7 @@ heading(doc, "Обо мне", "01")
 rich(doc, [("Frontend-разработчик с инженерным бэкграундом. ", True, INK),
            ("Диплом по информационной безопасности, переподготовка по фронтенду и аналитике данных, шесть лет военной службы.", False, BODY)],
      size=9.5, after=2.5)
-body(doc, "Делаю сайты и интерфейсы на HTML, CSS и JavaScript — аккуратно и с вниманием к деталям. "
-          "Сложный код разбираю и контролирую, нейросети расширяют возможности — но результат проверяю сам.")
+body(doc, "Делаю сайты и интерфейсы на HTML, CSS и JavaScript. Сложный код разбираю, нейросети расширяют возможности — результат проверяю сам.")
 
 # --- skills ---
 heading(doc, "Навыки", "02")
@@ -161,15 +160,15 @@ heading(doc, "Проекты", "03")
 projects = [
     ("I Club — «Арена хранителей»", "личный проект · браузерная игра · 2026",
      "Пошаговая арена на чистом HTML, CSS и JavaScript: шесть персонажей, боевая система с блоками и щитами, "
-     "адаптивная вёрстка и 28 юнит-тестов на боевую логику.",
+     "адаптивная вёрстка; логика боя написана с нуля.",
      "HTML5 · CSS3 · JavaScript"),
     ("Клеш Фармер", "личный проект · android · java",
      "Приложение берёт рутину в Clash of Clans на себя: распознаёт ресурсы, само высаживает войска, выходит из "
-     "незнакомых экранов и переходит к новому поиску. AccessibilityService, оверлей, сборка APK.",
+     "незнакомых экранов и переходит к новому поиску. 30+ доработок.",
      "Java · Android SDK · Computer Vision"),
     ("Draador Bot", "личный проект · python · компьютерное зрение",
      "Бот для игровых «Осад»: сам находит боссов, выбирает цель по приоритету и проводит бой без участия человека. "
-     "Playwright, OpenCV (matchTemplate), Tesseract OCR, машина состояний и восстановление после сбоев.",
+     "70+ доработок. Playwright, OpenCV (matchTemplate), Tesseract OCR, машина состояний и восстановление после сбоев.",
      "Python · OpenCV · Tesseract OCR · Playwright"),
 ]
 for title, meta, desc, stack in projects:
@@ -179,7 +178,7 @@ for title, meta, desc, stack in projects:
     p = para(doc, after=1, keep=True)
     r = p.add_run(meta.upper())
     set_font(r, 7.5, True, MUTED, spacing=1.1)
-    body(doc, desc, size=9, after=1)
+    body(doc, desc, size=8.6, after=1)
     p = para(doc, after=2)
     r = p.add_run(stack)
     set_font(r, 8, False, ACCENT)
@@ -206,7 +205,7 @@ for b in [
 # --- education ---
 heading(doc, "Образование", "05")
 edu = [
-    ("2014 — 2020", "ИТА ЮФУ, Таганрог", "«Информационная безопасность телекоммуникационных систем», высшее образование; учебный военный центр."),
+    ("2014 — 2020", "ИТА ЮФУ, Таганрог", "«Информационная безопасность телекоммуникационных систем», специалитет; учебный военный центр."),
     ("2021 — 2022", "АНО ДПО «Высшая школа информационных технологий и безопасности»", "Профессиональная переподготовка «Специалист по фронтенд-разработке», 256 часов."),
     ("сент. — дек. 2022", "ИТМО, Санкт-Петербург", "Повышение квалификации «Аналитик данных», 252 часа. Удостоверение № 782418481697."),
 ]
@@ -216,21 +215,21 @@ for year, place, desc in edu:
     set_font(r, 8, True, ACCENT)
     r = p.add_run("   " + place)
     set_font(r, 9.5, True, INK)
-    body(doc, desc, size=8.5, after=1)
+    body(doc, desc, size=8.2, after=1)
 
 # --- extra ---
 heading(doc, "Дополнительно", "06")
 rich(doc, [("Английский: ", True, INK), ("Pre-Intermediate (B1), продолжаю изучение, в планах IELTS.", False, BODY)], size=8.5)
-rich(doc, [("Сертификат: ", True, INK), ("всероссийский онлайн-зачёт по финансовой грамотности, продвинутый уровень (2023).", False, BODY)], size=8.5)
+rich(doc, [("Финансы: ", True, INK), ("зачёт по финграмотности, продвинутый уровень (2023). Финансовое образование для меня важно.", False, BODY)], size=8.5)
 
 # --- why ---
 p = para(doc, before=0, after=0)
-top_border(p, space=3)
+top_border(p, space=2)
 r = p.add_run("Почему Т-Банк: клиент с 2015 года. ")
 set_font(r, 8.5, True, INK)
-r = p.add_run("Ценю персональный подход, поддержку, менеджеров и сервисы, которые упрощают финансы. "
+r = p.add_run("Ценю персонального менеджера, инвестиционного менеджера и сервисы. "
               "Ищу стажировку с ментором: важнее опыт и вектор роста, чем вознаграждение. "
-              "Присматриваюсь к фронтенду, кибербезопасности, аналитике данных и ML.")
+              "Присматриваюсь к фронтенду, кибербезопасности, аналитике и ML.")
 set_font(r, 8.5, False, BODY)
 
 doc.core_properties.title = "Резюме — Эдуард Беспечный"
